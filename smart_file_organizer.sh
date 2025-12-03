@@ -156,6 +156,19 @@ view_log() {
     fi
 }
 
+show_largest_files() {
+    echo -e "${BLUE}Top 5 largest files in: ${BOLD}$TARGET_DIR${RESET}"
+    echo "Size      File Path"
+    echo "---------------------------"
+
+    find "$TARGET_DIR" -type f -exec du -h {} + 2>/dev/null | sort -h | tail -n 5
+
+    echo
+    echo -e "${YELLOW}Note:${RESET} The last line above is the LARGEST file."
+    echo
+}
+
+
 # --------- MAIN PROGRAM ---------
 choose_directory
 
@@ -164,17 +177,18 @@ while true; do
     echo -e "${YELLOW}1)${RESET} Organize files by category"
     echo -e "${YELLOW}2)${RESET} Generate disk usage report"
     echo -e "${YELLOW}3)${RESET} View log file"
-    echo -e "${YELLOW}4)${RESET} Exit"
+    echo -e "${YELLOW}4)${RESET} Show top 5 largest files"
+    echo -e "${YELLOW}5)${RESET} Exit"
     echo "------------------------------------------"
-    read -p "Enter your choice (1-4): " choice
+    read -p "Enter your choice (1-5): " choice
     echo
-
 
     case "$choice" in
         1) organize_files ;;
         2) generate_report ;;
         3) view_log ;;
-        4) echo "Exiting..."; break ;;
-        *) echo "Invalid choice. Please try again."; echo ;;
+        4) show_largest_files ;;
+        5) echo -e "${BLUE}Exiting... Bye!${RESET}"; break ;;
+        *) echo -e "${RED}Invalid choice. Please try again.${RESET}"; echo ;;
     esac
 done
